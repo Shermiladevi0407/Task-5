@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row pt-5 animate-fadeIn">
+    <div class="col-lg-7 mx-auto">
+        <div class="card border-0 shadow-lg rounded-5 overflow-hidden p-4 p-md-5 mb-5 bg-white">
+            <h2 class="fw-bold mb-4">Complete Payment</h2>
+            <p class="text-secondary small mb-5">Secure your delivery by providing your payment details below.</p>
+
+            <form action="{{ url_for('checkout') }}" method="POST">
+                <!-- Simple Order Review Section -->
+                <div class="p-4 rounded-4 bg-light mb-5">
+                    <h6 class="fw-bold mb-3"><i class="bi bi-box-seam me-2"></i>Order Review</h6>
+                    {% for item in cart_items %}
+                    <div class="d-flex justify-content-between mb-2 small text-secondary">
+                        <span>{{ item.quantity }}x {{ item.product.name }}</span>
+                        <span class="fw-bold text-dark">₹{{ "{:,.2f}".format(item.product.price * item.quantity)
+                            }}</span>
+                    </div>
+                    {% endfor %}
+                    <hr class="my-3 opacity-10">
+                    <div class="d-flex justify-content-between fs-5">
+                        <span class="fw-bold">Total to Pay</span>
+                        <span class="fw-bold text-primary">₹{{ "{:,.2f}".format(total_price) }}</span>
+                    </div>
+                </div>
+
+                <h6 class="fw-bold mb-4">Payment Details</h6>
+                <div class="row g-4">
+                    <div class="col-12">
+                        <label class="form-label small text-uppercase fw-bold text-secondary ls-1">Card Number</label>
+                        <div class="input-group input-group-lg">
+                            <span class="input-group-text bg-white border-2 border-end-0 rounded-start-3"><i
+                                    class="bi bi-credit-card"></i></span>
+                            <input type="text" class="form-control border-2 border-start-0 fs-6 rounded-end-3"
+                                placeholder="0000 0000 0000 0000" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small text-uppercase fw-bold text-secondary ls-1">Expiry Date</label>
+                        <input type="text" class="form-control form-control-lg border-2 rounded-3 fs-6"
+                            placeholder="MM/YY" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small text-uppercase fw-bold text-secondary ls-1">CVV Code</label>
+                        <input type="password" class="form-control form-control-lg border-2 rounded-3 fs-6"
+                            placeholder="***" required>
+                    </div>
+                    <div class="col-12 mt-5">
+                        <button type="submit"
+                            class="btn btn-primary btn-lg w-100 rounded-pill shadow-lg py-3 fw-bold">Pay Now & Confirm
+                            Order <i class="bi bi-shield-lock ms-2"></i></button>
+                    </div>
+                    <div class="col-12 text-center mt-3">
+                        <p class="small text-secondary"><i class="bi bi-lock-fill me-1"></i>Your transaction is
+                            encrypted and secure.</p>
+                        <a href="{{ url_for('cart_view') }}"
+                            class="btn btn-link text-decoration-none text-secondary small">Back to Cart</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

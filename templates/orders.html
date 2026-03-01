@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row pt-5 animate-fadeIn">
+    <div class="col-lg-10 mx-auto">
+        <h2 class="fw-bold mb-4">My Order History</h2>
+        <p class="text-secondary mb-5">Track and view your previous orders from EcoStore.</p>
+
+        {% if orders %}
+        <div class="row g-4">
+            {% for order in orders %}
+            <div class="col-12">
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-3">
+                    <div class="card-header bg-white py-3 border-0 d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="text-secondary small fw-medium">Order #{{ order.id }}</span>
+                            <span class="text-secondary mx-2">|</span>
+                            <span class="text-secondary small">{{ order.created_at.strftime('%B %d, %Y') }}</span>
+                        </div>
+                        <span
+                            class="badge rounded-pill {% if order.status == 'Delivered' %}bg-success{% elif order.status == 'Pending' %}bg-warning{% elif order.status == 'Canceled' %}bg-danger{% else %}bg-primary{% endif %} px-3 py-2">
+                            {{ order.status }}
+                        </span>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="row g-3 align-items-center">
+                            <div class="col-md-7">
+                                <div class="d-flex flex-wrap">
+                                    {% for item in order.items %}
+                                    <div class="me-3 mb-2 text-center" style="width: 70px;">
+                                        <div class="bg-light rounded-3 overflow-hidden border mb-1"
+                                            style="aspect-ratio: 1; height: 70px;">
+                                            <img src="{{ item.product.image_url or '/static/images/placeholder.jpg' }}"
+                                                class="img-fluid w-100 h-100 object-fit-cover"
+                                                alt="{{ item.product.name }}">
+                                        </div>
+                                        <p class="x-small text-secondary fw-bold mb-0" style="font-size: 0.65rem;">{{
+                                            item.quantity }}x</p>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <div class="col-md-5 text-md-end">
+                                <h4 class="fw-bold text-primary mb-1">₹{{ "{:,.2f}".format(order.total_price) }}</h4>
+                                <p class="small text-secondary mb-3">Total paid including tax</p>
+
+                                <div class="d-flex gap-2 justify-content-md-end">
+                                    {% if order.status == 'Pending' %}
+                                    <form action="{{ url_for('cancel_order', order_id=order.id) }}" method="POST">
+                                        <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-4"
+                                            onclick="return confirm('Are you sure you want to cancel this order?')">Cancel
+                                            Order</button>
+                                    </form>
+                                    {% endif %}
+                                    <button class="btn btn-primary btn-sm rounded-pill px-4">Track Order</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="bi bi-box-seam fs-1 text-secondary opacity-25 d-block mb-3"></i>
+            <h4 class="text-secondary">No orders found.</h4>
+            <p>Start shopping to see your order history here.</p>
+            <a href="{{ url_for('index') }}" class="btn btn-primary rounded-pill px-4 py-2 mt-3">Explore Products</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

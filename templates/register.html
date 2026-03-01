@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row min-vh-100 align-items-center justify-content-center py-5">
+    <div class="col-md-6 col-lg-5">
+        <div class="card card-auth animate-up">
+            <div class="card-body p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <h3 class="fw-bold mb-1">Create Account</h3>
+                    <p class="text-muted small">Join EcoStore for the best experience</p>
+                </div>
+
+                <form action="{{ url_for('register') }}" method="POST">
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">
+                        <label class="small-caps mb-1 d-block">{{ form.username.label }}</label>
+                        {{ form.username(class="form-control rounded-3 border-2", placeholder="e.g. john_doe") }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="small-caps mb-1 d-block">{{ form.email.label }}</label>
+                        {{ form.email(class="form-control rounded-3 border-2", placeholder="name@example.com") }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="small-caps mb-1 d-block">{{ form.password.label }}</label>
+                        {{ form.password(class="form-control rounded-3 border-2", placeholder="Min 6 characters") }}
+                    </div>
+                    <div class="mb-4">
+                        <label class="small-caps mb-1 d-block">{{ form.confirm_password.label }}</label>
+                        {{ form.confirm_password(class="form-control rounded-3 border-2", placeholder="Confirm your
+                        password") }}
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 py-2 mb-4">Create Account</button>
+
+                    <div class="text-center border-top pt-4">
+                        <p class="mb-0 text-muted small">Already have an account? <a href="{{ url_for('login') }}"
+                                class="text-primary text-decoration-none fw-semibold">Sign In</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

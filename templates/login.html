@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row min-vh-100 align-items-center justify-content-center py-5">
+    <div class="col-md-5 col-lg-4">
+        <div class="card card-auth animate-up">
+            <div class="card-body p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <h3 class="fw-bold mb-1">Sign In</h3>
+                    <p class="text-muted small">Welcome back to EcoStore</p>
+                </div>
+
+                <form action="{{ url_for('login', next=request.args.get('next', '')) }}" method="POST">
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">
+                        <label class="small-caps mb-1 d-block">{{ form.email.label }}</label>
+                        {{ form.email(class="form-control rounded-3 border-2", placeholder="name@example.com") }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="small-caps mb-1 d-block">{{ form.password.label }}</label>
+                        {{ form.password(class="form-control rounded-3 border-2", placeholder="••••••••") }}
+                    </div>
+                    <div class="form-check mb-4">
+                        {{ form.remember(class="form-check-input shadow-none") }}
+                        <label class="form-check-label small text-muted" for="remember">Stay logged in</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 py-2 mb-4">Continue</button>
+
+                    <div class="text-center border-top pt-4">
+                        <p class="mb-0 text-muted small">New here? <a href="{{ url_for('register') }}"
+                                class="text-primary text-decoration-none fw-semibold">Create account</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

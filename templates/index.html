@@ -1,0 +1,214 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Carousel Section -->
+<section class="hero-carousel mb-5">
+    <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+        </div>
+        <div class="carousel-inner rounded-4 overflow-hidden shadow-sm">
+            <div class="carousel-item active" data-bs-interval="5000">
+                <div class="hero-slide-bg"
+                    style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('/static/images/banner_tech.jpg');">
+                </div>
+                <div class="carousel-caption text-start pb-5 animate-up">
+                    <span class="small-caps text-white mb-2 d-block opacity-75">PREMIUM TECH</span>
+                    <h1 class="display-4 fw-bold text-white mb-3">Sound Reimagined.</h1>
+                    <p class="text-white-50 mb-4 pe-lg-5 col-lg-6">Discover our latest range of industry-leading audio
+                        gear designed for perfectionists.</p>
+                    <a href="#shop" class="btn btn-primary px-4 bg-white text-dark border-0">Shop Now</a>
+                </div>
+            </div>
+            <div class="carousel-item" data-bs-interval="5000">
+                <div class="hero-slide-bg"
+                    style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('/static/images/banner_fashion.jpg');">
+                </div>
+                <div class="carousel-caption text-start pb-5 animate-up">
+                    <span class="small-caps text-white mb-2 d-block opacity-75">URBAN STYLE</span>
+                    <h1 class="display-4 fw-bold text-white mb-3">Modern Essentials.</h1>
+                    <p class="text-white-50 mb-4 pe-lg-5 col-lg-6">Minimalist fashion for the urban explorer. Premium
+                        quality, timeless design.</p>
+                    <a href="#shop" class="btn btn-primary px-4 bg-white text-dark border-0">Explore Collection</a>
+                </div>
+            </div>
+            <div class="carousel-item" data-bs-interval="5000">
+                <div class="hero-slide-bg"
+                    style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('/static/images/banner_home.jpg');">
+                </div>
+                <div class="carousel-caption text-start pb-5 animate-up">
+                    <span class="small-caps text-white mb-2 d-block opacity-75">REFINED HOME</span>
+                    <h1 class="display-4 fw-bold text-white mb-3">Elevated Comfort.</h1>
+                    <p class="text-white-50 mb-4 pe-lg-5 col-lg-6">Transform your workspace with our range of ergonomic
+                        and aesthetic furniture.</p>
+                    <a href="#shop" class="btn btn-primary px-4 bg-white text-dark border-0">Browse Home</a>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon opacity-50"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon opacity-50"></span>
+        </button>
+    </div>
+</section>
+
+<div class="container" id="shop">
+    <div class="row g-4">
+        <!-- Sidebar Filter -->
+        <aside class="col-lg-3">
+            <div class="card border-0 shadow-sm rounded-4 p-4 sticky-top" style="top: 100px;">
+                <h5 class="fw-bold mb-4">Refine Search</h5>
+
+                <form action="{{ url_for('index') }}" method="GET">
+                    <input type="hidden" name="search" value="{{ request.args.get('search', '') }}">
+
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold text-uppercase text-muted">Price Range</label>
+                        <div class="d-grid gap-2">
+                            <input type="number" name="min_price" class="form-control form-control-sm border-2"
+                                placeholder="Min ₹" value="{{ request.args.get('min_price', '') }}">
+                            <input type="number" name="max_price" class="form-control form-control-sm border-2"
+                                placeholder="Max ₹" value="{{ request.args.get('max_price', '') }}">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-dark w-100 rounded-pill py-2 small">Apply Filter</button>
+                    {% if request.args.get('min_price') or request.args.get('max_price') or request.args.get('search')
+                    %}
+                    <a href="{{ url_for('index') }}"
+                        class="btn btn-link btn-sm w-100 mt-2 text-decoration-none text-muted">Clear all</a>
+                    {% endif %}
+                </form>
+            </div>
+        </aside>
+
+        <!-- Product Grid -->
+        <div class="col-lg-9">
+            <!-- Category Quick Links -->
+            <div class="d-flex gap-3 mb-5 overflow-x-auto pb-2 no-scrollbar">
+                <a href="{{ url_for('index') }}"
+                    class="btn btn-white shadow-sm rounded-pill px-4 py-2 border text-nowrap {% if not request.args.get('category') %}bg-primary text-white border-primary{% endif %}">All
+                    products</a>
+                {% for cat in categories %}
+                <a href="{{ url_for('index', category=cat.id) }}"
+                    class="btn btn-white shadow-sm rounded-pill px-4 py-2 border text-nowrap">
+                    {{ cat.name }}
+                </a>
+                {% endfor %}
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4 class="fw-bold mb-0">Discover Products <span
+                        class="badge bg-light text-muted small fw-normal ms-2">{{ products|length }} items</span></h4>
+                <div class="dropdown">
+                    <button class="btn btn-light btn-sm border fs-6 rounded-pill px-3" data-bs-toggle="dropdown">
+                        Sort by: <span class="fw-bold">Default</span>
+                    </button>
+                    <ul class="dropdown-menu shadow border-0 rounded-3">
+                        <li><a class="dropdown-item" href="#">Newest First</a></li>
+                        <li><a class="dropdown-item" href="#">Price: Low to High</a></li>
+                        <li><a class="dropdown-item" href="#">Price: High to Low</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                {% if products %}
+                {% for product in products %}
+                <div class="col-6 col-md-4 col-xl-3">
+                    <div class="card product-card h-100">
+                        <div class="product-image-container">
+                            <div class="position-absolute top-0 start-0 m-2 z-1">
+                                {% if product.price > 50000 %}
+                                <span class="badge bg-danger rounded-pill px-2 py-1 shadow-sm">Premium</span>
+                                {% elif product.stock < 10 %} <span
+                                    class="badge bg-warning text-dark rounded-pill px-2 py-1 shadow-sm">Hot</span>
+                                    {% else %}
+                                    <span class="badge bg-success rounded-pill px-2 py-1 shadow-sm">New</span>
+                                    {% endif %}
+                            </div>
+                            <a href="{{ url_for('product_detail', product_id=product.id) }}"
+                                class="w-100 h-100 d-flex align-items-center justify-content-center">
+                                <img data-src="{{ product.image_url or '/static/images/placeholder.jpg' }}"
+                                    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23f1f5f9'/%3E%3C/svg%3E"
+                                    class="product-image lazy-load" alt="{{ product.name }}">
+                            </a>
+                        </div>
+                        <div class="card-body p-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="text-uppercase x-small fw-bold text-muted"
+                                    style="font-size: 0.65rem; letter-spacing: 0.1em;">{{ product.category.name
+                                    }}</span>
+                                <div class="text-warning small" style="font-size: 0.7rem;">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-half text-muted"></i>
+                                </div>
+                            </div>
+                            <h6 class="fw-bold mb-2">
+                                <a href="{{ url_for('product_detail', product_id=product.id) }}"
+                                    class="text-decoration-none text-dark">{{ product.name }}</a>
+                            </h6>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <div>
+                                    <span class="h5 fw-bold text-primary mb-0">₹{{ "{:,.0f}".format(product.price)
+                                        }}</span>
+                                    {% if product.price > 10000 %}
+                                    <div class="text-muted x-small text-decoration-line-through"
+                                        style="font-size: 0.7rem;">₹{{ "{:,.0f}".format(product.price * 1.2) }}</div>
+                                    {% endif %}
+                                </div>
+                                <a href="{{ url_for('add_to_cart', product_id=product.id) }}"
+                                    class="btn btn-primary rounded-circle shadow-sm d-flex align-items-center justify-content-center"
+                                    style="width:36px; height:36px;">
+                                    <i class="bi bi-cart-plus"></i>
+                                </a>
+                            </div>
+                            <div class="mt-2">
+                                {% if product.stock > 0 %}
+                                <span class="small text-success" style="font-size: 0.75rem;"><i
+                                        class="bi bi-check2-circle me-1"></i> In stock</span>
+                                {% else %}
+                                <span class="small text-danger" style="font-size: 0.75rem;"><i
+                                        class="bi bi-x-circle me-1"></i> Out of stock</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <div class="col-12 text-center py-5">
+                    <i class="bi bi-search fs-1 text-muted opacity-25 d-block mb-3"></i>
+                    <h5>No products matched your criteria.</h5>
+                    <a href="{{ url_for('index') }}" class="btn btn-primary rounded-pill mt-3">Reset Filters</a>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Pagination -->
+            {% if pagination.pages > 1 %}
+            <nav class="mt-5">
+                <ul class="pagination pagination-sm justify-content-center gap-2">
+                    {% for page in pagination.iter_pages() %}
+                    {% if page %}
+                    <li class="page-item"><a
+                            class="page-link border-0 rounded-3 shadow-none {% if page == pagination.page %}bg-primary text-white{% else %}text-muted{% endif %}"
+                            href="{{ url_for('index', page=page) }}">{{ page }}</a></li>
+                    {% else %}
+                    <li class="page-item disabled"><span class="page-link border-0">...</span></li>
+                    {% endif %}
+                    {% endfor %}
+                </ul>
+            </nav>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row pt-5 animate-fadeIn">
+    <div class="col-lg-8 mx-auto">
+        <div class="card border-0 shadow-lg rounded-5 overflow-hidden p-4 p-md-5 mb-5 bg-white">
+            <h2 class="fw-bold mb-4">Add New Product</h2>
+            <p class="text-secondary small mb-5">Provide accurate information about the new item in our catalog.</p>
+
+            <form action="{{ url_for('add_product') }}" method="POST">
+                {{ form.hidden_tag() }}
+                <div class="row g-4">
+                    <div class="col-12">
+                        <label class="form-label small text-uppercase fw-bold text-secondary ls-1">{{ form.name.label
+                            }}</label>
+                        {{ form.name(class="form-control form-control-lg border-2 rounded-3 fs-6", placeholder="e.g.
+                        Wireless Noise Canceling Headphones") }}
+                        {% for error in form.name.errors %}
+                        <span class="text-danger small">{{ error }}</span>
+                        {% endfor %}
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label small text-uppercase fw-bold text-secondary ls-1">{{ form.price.label
+                            }}</label>
+                        <div class="input-group input-group-lg">
+                            <span class="input-group-text bg-white border-2 border-end-0 rounded-start-3"><i
+                                    class="bi bi-currency-rupee"></i></span>
+                            {{ form.price(class="form-control border-2 border-start-0 fs-6 rounded-end-3",
+                            placeholder="0.00") }}
+                        </div>
+                        {% for error in form.price.errors %}
+                        <span class="text-danger small">{{ error }}</span>
+                        {% endfor %}
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label small text-uppercase fw-bold text-secondary ls-1">{{ form.stock.label
+                            }}</label>
+                        {{ form.stock(class="form-control form-control-lg border-2 rounded-3 fs-6", placeholder="100")
+                        }}
+                        {% for error in form.stock.errors %}
+                        <span class="text-danger small">{{ error }}</span>
+                        {% endfor %}
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label small text-uppercase fw-bold text-secondary ls-1">{{
+                            form.category_id.label }}</label>
+                        {{ form.category_id(class="form-select form-select-lg border-2 rounded-3 fs-6") }}
+                        {% for error in form.category_id.errors %}
+                        <span class="text-danger small">{{ error }}</span>
+                        {% endfor %}
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label small text-uppercase fw-bold text-secondary ls-1">{{
+                            form.image_url.label }}</label>
+                        {{ form.image_url(class="form-control form-control-lg border-2 rounded-3 fs-6",
+                        placeholder="e.g. https://example.com/image.jpg") }}
+                        <div class="form-text small">Use a high-quality product image URL from Unsplash or Pixabay.
+                        </div>
+                        {% for error in form.image_url.errors %}
+                        <span class="text-danger small">{{ error }}</span>
+                        {% endfor %}
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label small text-uppercase fw-bold text-secondary ls-1">{{
+                            form.description.label }}</label>
+                        {{ form.description(class="form-control border-2 rounded-3 fs-6", style="min-height: 150px;",
+                        placeholder="Describe the key features and benefits...") }}
+                        {% for error in form.description.errors %}
+                        <span class="text-danger small">{{ error }}</span>
+                        {% endfor %}
+                    </div>
+
+                    <div class="col-12 mt-5">
+                        <button type="submit"
+                            class="btn btn-primary btn-lg w-100 rounded-pill shadow-lg py-3 fw-bold">Add Product to
+                            Catalog <i class="bi bi-plus-circle ms-2"></i></button>
+                    </div>
+                    <div class="col-12 text-center mt-3">
+                        <a href="{{ url_for('admin_dashboard') }}"
+                            class="btn btn-link text-decoration-none text-secondary small">Back to Dashboard</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
